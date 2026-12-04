@@ -16,7 +16,10 @@ import dss_core as D
 import dss_app as A
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, "data", "SCMS_Delivery_History_Dataset.csv")
+DATA_NAME = "SCMS_Delivery_History_Dataset.csv"
+# The data file may be in a data/ folder or next to app.py
+DATA = next((p for p in (os.path.join(HERE, "data", DATA_NAME), os.path.join(HERE, DATA_NAME))
+             if os.path.exists(p)), os.path.join(HERE, "data", DATA_NAME))
 BUNDLE = os.path.join(HERE, "model_bundle.joblib")
 SOURCE = "USAID SCMS delivery history (case study)"
 
