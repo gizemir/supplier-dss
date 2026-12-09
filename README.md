@@ -1,5 +1,5 @@
 # Risk-Aware AI-Supported Supplier Selection and Evaluation DSS
-https://supplier-dss.onrender.com/
+
 A web-based decision support system that learns supplier delay risk from past
 orders, ranks suppliers with risk-aware TOPSIS according to the decision maker's
 risk attitude (λ), and explains the result.
@@ -11,6 +11,15 @@ risk attitude (λ), and explains the result.
 - **New order risk:** delay probability of a planned order and comparison of shipment modes.
 - **Any dataset:** upload your own CSV/Excel order history and map its columns.
   Small datasets automatically use a Bayesian statistical mode.
+- **English / Turkish:** the language button in the top-right corner switches every
+  text, table and chart of the interface between English and Turkish.
+
+## Run locally
+```bash
+pip install -r requirements.txt
+python app.py
+```
+Then open http://localhost:7860.
 
 ## Deploy on Render (free web service)
 - Build command: `pip install -r requirements.txt`
@@ -23,6 +32,7 @@ risk attitude (λ), and explains the result.
 | `app.py` | Web entry point |
 | `dss_core.py` | Data schema, risk model, criteria, entropy, TOPSIS, robustness analyses |
 | `dss_app.py` | Gradio user interface |
+| `i18n.py` | Interface texts in English and Turkish |
 | `make_demo_smallbiz.py` | Synthetic small-business demo data |
 | `build_bundle.py` | Pre-trains the risk model (`model_bundle.joblib`) |
 | `data/SCMS_Delivery_History_Dataset.csv` | Case-study data (USAID SCMS) |

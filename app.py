@@ -61,7 +61,7 @@ def load_state():
         print("Bundle not usable, training the model now:", e)
         out = D.run_pipeline(raw, D.SCMS_MAPPING, D.SCMS_EXTRA_CATS, row_filter=direct_only)
     A.APP.update(raw=raw, out=out, mapping=dict(D.SCMS_MAPPING),
-                 extra=list(D.SCMS_EXTRA_CATS), source=SOURCE)
+                 extra=list(D.SCMS_EXTRA_CATS), source=SOURCE, load_kind="case")
 
 
 if __name__ == "__main__":
